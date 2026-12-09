@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Houma: Bouzid's Great Escape</title>
+<meta name="claude:search" content="A short pixel-art adventure RPG set in a neighborhood of Algiers. You chase an escaped sheep across streets, a souk, a seaside café square and a beach, solving quirky dilemmas with neighbors, then face a rooftop game show. Retro 16-bit look with chunky sprites, menu encounters and wobbly psychedelic battle backdrops.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=Nunito:wght@700;800&family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, sunny, offbeat 16-bit adventure
+   IDEA: an old cartridge game running on a living-room TV in Algiers
+   PICTURE: the game canvas itself, framed and large
+   COLOUR and TYPE: deep night-blue housing, Algiers white and Mediterranean blue, Pixelify Sans
+   LAYOUT: canvas centered, fills the screen, touch pad below on phones */
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#120f1f;color:#f4efe2;font:16px/1.4 'Pixelify Sans',system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges;background:#000;border-radius:6px;box-shadow:0 0 0 3px #2b2346,0 20px 60px #0008;outline:none}
+#load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;color:#ffd35c;letter-spacing:.02em}
+#pad{display:none;width:100%;max-width:520px;justify-content:space-between;align-items:center;padding:10px 22px 16px}
+.dp{position:relative;width:132px;height:132px}
+.dp b,.ab b{position:absolute;display:flex;align-items:center;justify-content:center;width:44px;height:44px;background:#2b2346;border:2px solid #4b3f78;border-radius:10px;color:#cfc6ff;font-size:18px}
+.dp b[data-k=up]{left:44px;top:0}.dp b[data-k=down]{left:44px;bottom:0}.dp b[data-k=left]{left:0;top:44px}.dp b[data-k=right]{right:0;top:44px}
+.ab{position:relative;width:132px;height:100px}
+.ab b{width:58px;height:58px;border-radius:50%;font-weight:700}
+.ab b[data-k=ok]{right:0;top:0;background:#c2324b;border-color:#ff6f86;color:#fff}
+.ab b[data-k=back]{left:0;bottom:0;background:#2d6fb7;border-color:#6fb0ff;color:#fff}
+@media (pointer:coarse){#pad{display:flex}}
+#pauseBtn{position:fixed;top:10px;right:10px;display:none;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;border:2px solid #4b3f78;background:#2b2346;color:#ffd35c;font:600 14px 'Pixelify Sans',system-ui,sans-serif;cursor:pointer}
+#pauseBtn:hover{background:#3a2f60}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c" tabindex="0" aria-label="Game screen"></canvas>
+  <button id="pauseBtn" type="button" aria-label="Pause menu">❚❚ Menu</button>
+  <div id="pad">
+    <div class="dp"><b data-k="up">▲</b><b data-k="left">◀</b><b data-k="right">▶</b><b data-k="down">▼</b></div>
+    <div class="ab"><b data-k="back">B</b><b data-k="ok">A</b></div>
+  </div>
+  <div id="load">Loading Houma…</div>
+</div>
+<script src="js/lang_fr.js"></script>
+<script src="js/lang_ar.js"></script>
+<script src="js/gfx.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/maps.js"></script>
+<script src="js/story.js"></script>
+<script src="js/finale.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
